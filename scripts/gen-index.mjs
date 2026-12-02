@@ -18,7 +18,7 @@ export const PART_LIMIT = 100000; // bytes por trozo sin comprimir: trozos chico
 export const MAX_TITLE = 300; // kino.catalog: maxTitleChars
 export const MIN_COVERAGE = 0.9;
 const PREV_URL = "https://raw.githubusercontent.com/xuper-plugin/kino-plugin-ultrahd-data/data/";
-const BOOTSTRAP = "http://vegetatvv2.duckdns.org/bootstrap.php";
+const BOOTSTRAP = "http://vegetatvoficial.duckdns.org/bootstrap.php";
 const UA = "Mozilla/5.0 (compatible; VegetaTVCache/2.0)";
 
 // ---- nombres ---------------------------------------------------------------------
@@ -178,7 +178,7 @@ export async function loadPrevious({ prevDir, prevUrl = PREV_URL, fetchFn = fetc
 // ---- bootstrap y API del servicio -----------------------------------------------
 
 export async function getServerList({ bootstrapUrl = BOOTSTRAP, fetchFn = fetch, log = () => {} }) {
-  let code = 21;
+  let code = 28;
   for (let attempt = 0; attempt < 2; attempt++) {
     const r = await getText(fetchFn, `${bootstrapUrl}?v=${Date.now()}`, { headers: { ...vegetaHeaders(code), Accept: "application/json" }, timeoutMs: 30000 });
     let data = null;

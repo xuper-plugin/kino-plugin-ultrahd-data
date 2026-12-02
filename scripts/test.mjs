@@ -56,7 +56,7 @@ function fakeIptv(state) {
       if (u.searchParams.get("servers")) { res.end(state.lines ? state.lines() : `http://127.0.0.1:${state.deadPort}/get.php?username=DEAD&password=DEAD&type=m3u_plus\n${line(port(s), "U1")} 🌐\n`); return; }
       const code = Number(req.headers["x-vegeta-version-code"] || 0);
       state.codes.push(code);
-      if (code < 22) { res.statusCode = 426; res.end(JSON.stringify({ ok: false, error: "upgrade_required", minimum_version_code: 22, latest_version_code: 22 })); return; }
+      if (code < 29) { res.statusCode = 426; res.end(JSON.stringify({ ok: false, error: "upgrade_required", minimum_version_code: 29, latest_version_code: 29 })); return; }
       res.end(JSON.stringify({ ok: true, servers_text: "", servers_url: `http://127.0.0.1:${port(s)}/bootstrap.php?servers=1` }));
       return;
     }
@@ -180,7 +180,7 @@ try {
     r1 = await run({ ...base, out: out1, prevDir: join(tmp, "none") });
     assert.equal(r1.published, true);
     assert.equal(r1.mode, "full");
-    assert.deepEqual(state.codes.slice(0, 2), [21, 22]);
+    assert.deepEqual(state.codes.slice(0, 2), [28, 29]);
     assert.ok(!state.calls.includes("get_vod_streams:1047") && !state.calls.includes("get_vod_streams:1158"));
     assert.equal(r1.manifest.movies.count, 7);
     assert.equal(r1.manifest.series.count, 3);
